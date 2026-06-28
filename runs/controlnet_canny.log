@@ -1,0 +1,27 @@
+nohup: ignoring input
+[18:42:38] Device: cuda
+[18:42:38] Config: cond_type=canny, image_size=256, batch_size=1, grad_accum=4, epochs=10, amp=True, ckpt=True
+[18:42:38] Loading base model: /home/ubuntu/limited-resource-diffusion-colorization/models--runwayml--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+[18:42:38] /home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:654: UserWarning: Can't initialize NVML
+[18:42:38]   warnings.warn("Can't initialize NVML")
+[18:42:39] Loading pretrained ControlNet: lllyasviel/control_v11p_sd15_canny
+[18:42:40] Trainable ControlNet params: 361.3M
+[18:42:40] Building cond processor: canny
+[18:42:40] Batches: train=6400 val=800 test=800
+[18:42:41] /home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+[18:42:41]   with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+[19:00:30] Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00, 630.76it/s]
+[19:00:31] Epoch [1/10] train_mse=0.13839 val_mse=0.13839 psnr=19.36 ssim=0.918
+[19:00:41] /home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+[19:00:41]   with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+[19:18:29] Epoch [2/10] train_mse=0.13779 val_mse=0.15245 psnr=20.89 ssim=0.859
+[19:36:31] Epoch [3/10] train_mse=0.13735 val_mse=0.14882 psnr=22.07 ssim=0.931
+[19:54:30] Epoch [4/10] train_mse=0.13628 val_mse=0.13611 psnr=20.72 ssim=0.884
+[20:12:27] Epoch [5/10] train_mse=0.14003 val_mse=0.15151 psnr=19.22 ssim=0.895
+[20:30:19] Epoch [6/10] train_mse=0.13783 val_mse=0.12845 psnr=19.92 ssim=0.879
+[20:48:16] Epoch [7/10] train_mse=0.14043 val_mse=0.14078 psnr=22.72 ssim=0.932
+[21:06:09] Epoch [8/10] train_mse=0.13702 val_mse=0.13785 psnr=16.40 ssim=0.855
+[21:24:02] Epoch [9/10] train_mse=0.13354 val_mse=0.14376 psnr=20.80 ssim=0.879
+[21:41:55] Epoch [10/10] train_mse=0.13815 val_mse=0.13117 psnr=18.08 ssim=0.892
+[21:59:07] TEST | PSNR=21.88 SSIM=0.889 (n=800, 20 steps, 1016.4s total)
+[21:59:07] Done. Best val_mse=0.12845. Summary -> ./runs/controlnet_canny/resource_summary.json

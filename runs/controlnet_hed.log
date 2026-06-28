@@ -1,0 +1,45 @@
+nohup: ignoring input
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:654: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/mediapipe_face/mediapipe_face_common.py:7: UserWarning: The module 'mediapipe' is not installed. The package will have limited functionality. Please install it using the command: pip install 'mediapipe'
+  warnings.warn(
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/timm/models/registry.py:4: FutureWarning: Importing from timm.models.registry is deprecated, please import via timm.models
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", FutureWarning)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_5m_224 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_5m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_11m_224 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_11m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_21m_224 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_21m_224. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_21m_384 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_21m_384. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/segment_anything/modeling/tiny_vit_sam.py:654: UserWarning: Overwriting tiny_vit_21m_512 in registry with controlnet_aux.segment_anything.modeling.tiny_vit_sam.tiny_vit_21m_512. This is because the name being registered conflicts with an existing name. Please check if this is not expected.
+  return register_model(fn_wrapper)
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/controlnet_aux/hed/__init__.py:73: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  netNetwork.load_state_dict(torch.load(model_path, map_location='cpu'))
+Device: cuda
+Config: cond_type=softedge, image_size=256, batch_size=1, grad_accum=4, epochs=10, amp=True, ckpt=True
+Loading base model: /home/ubuntu/limited-resource-diffusion-colorization/models--runwayml--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+Loading pretrained ControlNet: lllyasviel/control_v11p_sd15_softedge
+Trainable ControlNet params: 361.3M
+Building cond processor: softedge
+Batches: train=6400 val=800 test=800
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:654: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00, 655.67it/s]
+Epoch [1/10] train_mse=0.13779 val_mse=0.13706 psnr=20.59 ssim=0.908
+Epoch [2/10] train_mse=0.13552 val_mse=0.15019 psnr=22.21 ssim=0.904
+Epoch [3/10] train_mse=0.13442 val_mse=0.14628 psnr=22.76 ssim=0.873
+Epoch [4/10] train_mse=0.13288 val_mse=0.13288 psnr=21.55 ssim=0.896
+Epoch [5/10] train_mse=0.13615 val_mse=0.14751 psnr=19.30 ssim=0.887
+Epoch [6/10] train_mse=0.13358 val_mse=0.12517 psnr=20.54 ssim=0.902
+Epoch [7/10] train_mse=0.13606 val_mse=0.13701 psnr=22.64 ssim=0.917
+Epoch [8/10] train_mse=0.13301 val_mse=0.13449 psnr=17.09 ssim=0.848
+Epoch [9/10] train_mse=0.12939 val_mse=0.13987 psnr=18.90 ssim=0.780
+Epoch [10/10] train_mse=0.13355 val_mse=0.12696 psnr=20.09 ssim=0.878
+TEST | PSNR=22.70 SSIM=0.893 (n=800, 20 steps, 1029.8s total)
+Done. Best val_mse=0.12517. Summary -> ./runs/controlnet_hed/resource_summary.json

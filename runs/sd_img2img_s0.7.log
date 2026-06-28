@@ -1,0 +1,10 @@
+Loading SD img2img base: /home/ubuntu/limited-resource-diffusion-colorization/models--runwayml--stable-diffusion-v1-5/snapshots/451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...:  60%|██████    | 3/5 [00:00<00:00,  9.80it/s]Loading pipeline components...:  80%|████████  | 4/5 [00:00<00:00,  4.01it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:00<00:00,  5.42it/s]
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:654: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/ubuntu/limited-resource-diffusion-colorization/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:654: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+Pipeline params (unet+vae+text_encoder): 1066.2M
+Evaluating 800 test images at 256px (strength=0.7, steps=30).
+TEST | PSNR=17.60 SSIM=0.699 mean_latency=809ms/img (n=800)
+Done. Summary -> ./runs/sd_img2img_s0.7/resource_summary.json

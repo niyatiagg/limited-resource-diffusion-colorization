@@ -1,0 +1,27 @@
+{
+  "batch_size": 32,
+  "best_epoch": 87,
+  "best_val_psnr": 24.09951769771978,
+  "cuda_device_name": "NVIDIA A10G",
+  "device": "cuda",
+  "epochs_completed": 102,
+  "image_size": 256,
+  "max_epochs": 150,
+  "min_epochs": 100,
+  "model": "cwgan-gp",
+  "n_critic": 5,
+  "param_count": 7990467,
+  "param_count_critic": 6962369,
+  "param_count_generator": 1028098,
+  "param_count_millions": 7.99,
+  "patience": 15,
+  "stopped_early": true,
+  "test_metrics": {
+    "l1": 0.06621058404445648,
+    "n_images": 800,
+    "psnr": 24.109419568311026,
+    "ssim": 0.9292403012514114
+  },
+  "train_peak_vram_mb": 4216.5,
+  "train_wall_s": 36019.91
+}

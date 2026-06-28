@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "test": 800,
+    "train": 6400,
+    "val": 800
+  },
+  "data_root": "./data",
+  "force_include": [],
+  "images_subdir": "data_256_standard",
+  "num_categories": 314,
+  "pinned_split": "test",
+  "seed": 42,
+  "stratified": true,
+  "subset_size_actual": 8000,
+  "subset_size_requested": 8000,
+  "test_frac": 0.1,
+  "val_frac": 0.1
+}

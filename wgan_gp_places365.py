@@ -300,7 +300,16 @@ def train(args: argparse.Namespace) -> Dict[str, Any]:
 
     h = w = args.image_size
     best_val_psnr = -float("inf")
+    best_epoch = 0
+    epochs_no_improve = 0
+    stopped_early = False
+    completed_epochs = 0
     train_start = None
+
+    print(
+        f"Early stopping: min_epochs={args.min_epochs} max_epochs={args.epochs} "
+        f"patience={args.patience} min_delta={args.min_delta} (monitor=val_psnr)"
+    )
 
     with cc.resource_tracker(device, "train") as train_stats:
         train_start = time.perf_counter()
@@ -392,15 +401,43 @@ def train(args: argparse.Namespace) -> Dict[str, Any]:
                  "epoch": epoch},
                 os.path.join(args.output_dir, "last_checkpoint.pt"),
             )
-            if val["psnr"] > best_val_psnr:
+
+            completed_epochs = epoch
+            if val["psnr"] > best_val_psnr + args.min_delta:
                 best_val_psnr = val["psnr"]
+                best_epoch = epoch
+                epochs_no_improve = 0
                 torch.save(
                     {"generator": generator.state_dict(), "critic": critic.state_dict(),
                      "epoch": epoch, "val_psnr": val["psnr"]},
                     os.path.join(args.output_dir, "best_checkpoint.pt"),
                 )
+            else:
+                epochs_no_improve += 1
+                print(
+                    f"  no val_psnr improvement for {epochs_no_improve} epoch(s) "
+                    f"(best={best_val_psnr:.2f} @ epoch {best_epoch})"
+                )
+
+            # Guarantee >= min_epochs, then stop once patience is exhausted.
+            # The run only extends toward max_epochs (150) while it keeps improving.
+            if epoch >= args.min_epochs and epochs_no_improve >= args.patience:
+                stopped_early = True
+                print(
+                    f"Early stopping at epoch {epoch}: no val_psnr improvement for "
+                    f"{epochs_no_improve} epochs (>= patience {args.patience}). "
+                    f"Best val_psnr={best_val_psnr:.2f} @ epoch {best_epoch}."
+                )
+                break
 
     total_train_s = time.perf_counter() - train_start
+
+    # Restore the best generator for the held-out test evaluation.
+    best_ckpt_path = os.path.join(args.output_dir, "best_checkpoint.pt")
+    if os.path.isfile(best_ckpt_path):
+        ckpt = torch.load(best_ckpt_path, map_location=device)
+        generator.load_state_dict(ckpt["generator"])
+        print(f"Loaded best checkpoint (epoch {ckpt.get('epoch')}) for test eval.")
 
     # ----- Final held-out test evaluation (the cross-model comparison set) ---
     test_metrics = None
@@ -416,7 +453,12 @@ def train(args: argparse.Namespace) -> Dict[str, Any]:
         extra={
             "param_count_generator": n_params_g,
             "param_count_critic": n_params_c,
-            "epochs": args.epochs,
+            "max_epochs": args.epochs,
+            "min_epochs": args.min_epochs,
+            "patience": args.patience,
+            "epochs_completed": completed_epochs,
+            "stopped_early": stopped_early,
+            "best_epoch": best_epoch,
             "batch_size": args.batch_size,
             "n_critic": args.n_critic,
             "train_wall_s": round(total_train_s, 2),
@@ -438,7 +480,17 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--output-dir", type=str, default="./runs/wgan_gp")
     p.add_argument("--image-size", type=int, default=cc.DEFAULT_IMAGE_SIZE)
     p.add_argument("--batch-size", type=int, default=32)
-    p.add_argument("--epochs", type=int, default=100)
+    p.add_argument("--epochs", type=int, default=150,
+                   help="Maximum epochs (hard cap). Training only reaches this if it "
+                        "keeps improving; early stopping usually ends it sooner.")
+    p.add_argument("--min-epochs", type=int, default=100,
+                   help="Always train at least this many epochs before early stopping "
+                        "is allowed to trigger.")
+    p.add_argument("--patience", type=int, default=15,
+                   help="Stop if val PSNR does not improve for this many consecutive "
+                        "epochs (only checked after --min-epochs).")
+    p.add_argument("--min-delta", type=float, default=0.0,
+                   help="Minimum val PSNR gain (dB) to count as an improvement.")
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--beta1", type=float, default=0.0)
     p.add_argument("--beta2", type=float, default=0.9)

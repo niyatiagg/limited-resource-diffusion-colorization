@@ -1,0 +1,22 @@
+{
+  "batch_size": 1,
+  "best_val_mse": 0.12516574735258473,
+  "cond_type": "softedge",
+  "controlnet_conditioning_scale": 1.0,
+  "cuda_device_name": "NVIDIA A10G",
+  "device": "cuda",
+  "epochs": 10,
+  "grad_accum": 4,
+  "guidance_scale": 1.5,
+  "image_size": 256,
+  "inference_steps": 20,
+  "model": "controlnet-softedge",
+  "param_count": 361279120,
+  "param_count_millions": 361.279,
+  "preserve_luminance": true,
+  "test_psnr": 22.704516927519208,
+  "test_ssim": 0.8929908143356442,
+  "train_peak_vram_mb": 11567.8,
+  "train_wall_s": 43779.18,
+  "trained": true
+}

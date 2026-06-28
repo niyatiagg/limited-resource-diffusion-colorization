@@ -1,0 +1,18 @@
+{
+  "cuda_device_name": "NVIDIA A10G",
+  "device": "cuda",
+  "guidance_scale": 4.0,
+  "image_size": 256,
+  "inference_peak_vram_mb": 2223.0,
+  "mean_latency_s": 0.8088357217190787,
+  "model": "sd-img2img",
+  "n_test_images": 800,
+  "param_count": 1066235307,
+  "param_count_millions": 1066.235,
+  "preserve_luminance": true,
+  "steps": 30,
+  "strength": 0.7,
+  "test_psnr": 17.60427462353997,
+  "test_ssim": 0.6992113077640534,
+  "trained": false
+}

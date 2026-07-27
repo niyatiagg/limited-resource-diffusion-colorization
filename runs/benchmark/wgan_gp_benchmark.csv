@@ -1,0 +1,5 @@
+model,precision,device,image_size,batch_size,steps,param_count_millions,latency_ms,latency_ms_std,latency_ms_per_image,throughput_img_s,peak_vram_mb,warmup,repeats
+cwgan-gp,fp32,cuda,256,1,,1.028,1.72,0.008,1.72,581.46,54.3,3,10
+cwgan-gp,fp32,cuda,256,8,,1.028,15.103,0.085,1.888,529.679,396.4,3,10
+cwgan-gp,fp32,cuda,256,16,,1.028,24.869,0.042,1.554,643.375,788.4,3,10
+cwgan-gp,fp32,cuda,256,32,,1.028,49.203,0.043,1.538,650.364,1573.3,3,10

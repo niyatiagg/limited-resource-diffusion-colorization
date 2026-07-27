@@ -1,0 +1,4 @@
+model,precision,device,image_size,batch_size,steps,param_count_millions,latency_ms,latency_ms_std,latency_ms_per_image,throughput_img_s,peak_vram_mb,warmup,repeats
+sd-img2img,fp16,cuda,256,1,20,1066.235,223.479,2.147,223.479,4.475,2223.0,3,10
+sd-img2img,fp16,cuda,256,1,30,1066.235,318.478,5.197,318.478,3.14,2223.0,3,10
+sd-img2img,fp16,cuda,256,1,50,1066.235,499.038,5.185,499.038,2.004,2223.0,3,10
